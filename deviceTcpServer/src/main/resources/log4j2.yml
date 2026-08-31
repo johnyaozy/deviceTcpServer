@@ -1,0 +1,53 @@
+Appenders:
+  Console:  #输出到控制台
+    name: CONSOLE #Appender命名
+    target: SYSTEM_OUT
+    PatternLayout:
+      pattern: "%d{yyyy-MM-dd HH:mm:ss,SSS}:%4p %t (%F:%L) - %m%n" #输出日志的格式
+  RollingFile: # 输出到文件
+    - name: RollingFileInfo #复数加上-   info级别的日志设置
+      ignoreExceptions: false #是否忽略异常
+      fileName: ./logs/info.log #日志地址
+#      filePattern: "./logs/info/$${date:yyyy-MM}/info-%d{yyyy-MM-dd}-%i.log" #日志超过设置的限制大小则另外新建文件
+      filePattern: "./logs/info/info-%d{yyyy-MM-dd}-%i.log" #日志超过设置的限制大小则另外新建文件
+      PatternLayout:
+        pattern: "%d{yyyy-MM-dd HH:mm:ss,SSS}:%4p %t (%F:%L) - %m%n"  #输出日志格式
+      Policies:
+        SizeBasedTriggeringPolicy:
+          size: "100000 KB"  #限制日志文件大小为3kb，超出3kb则另外创建日志文件，可以根据实际修改这个大小
+      DefaultRolloverStrategy:
+        max: 5 #同一文件夹1000个文件开始覆盖，不设置的话默认7个文件开始覆盖
+      ThresholdFilter:
+        level: "info" #日志级别
+        onMatch: "ACCEPT" #info及以上级别则打印
+        onMismatch: "DENY"  #info以下级别不打印
+    - name: RollingFileError #复数加上-  error级别的日志设置，同info类似
+      ignoreExceptions: false
+      fileName: ./logs/error.log
+      filePattern: "./logs/error/$${date:yyyy-MM}/info-%d{yyyy-MM-dd}-%i.log"
+      PatternLayout:
+        pattern: "%d{yyyy-MM-dd HH:mm:ss,SSS}:%4p %t (%F:%L) - %m%n"
+      Policies:
+        SizeBasedTriggeringPolicy:
+          size: "3000 KB"
+      DefaultRolloverStrategy:
+        max: 3
+      ThresholdFilter:
+        level: "error"
+        onMatch: "ACCEPT"
+        onMismatch: "DENY"
+Loggers:
+  Root:
+    level: info     #日志级别
+    AppenderRef:
+      - ref: CONSOLE #复数加上-
+      - ref: RollingFileInfo
+      - ref: RollingFileError
+  Logger: #单独设置某些包的输出级别
+    - name: com.example.demo #复数加上-（这里我设置的是包的根路径的包名）
+      additivity: false #去除重复的log
+      level: info
+      AppenderRef:
+        - ref: CONSOLE #复数加上-
+        - ref: RollingFileInfo #复数加上-
+        - ref: RollingFileError #复数加上-

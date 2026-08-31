@@ -1,0 +1,100 @@
+server:
+  #port: 5002
+  #port: 7022 #mianchongchina
+  port: 6022 #mianchongHK
+
+spring:
+  mvc:
+    throw-exception-if-no-handler-found: true
+    async.request-timeout: 30000 #设置接口超时30s
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    name: druid
+    driverClassName: com.mysql.cj.jdbc.Driver
+
+    url: jdbc:mysql://127.0.0.1:3306/mc_sleep?tinyInt1isBit=false&useUnicode=true&characterEncoding=UTF-8
+    username: mc_sleep_root
+    password: 123456
+
+    #url: jdbc:mysql://127.0.0.1:3306/db_temi?tinyInt1isBit=false&useUnicode=true&characterEncoding=UTF-8
+    #url: jdbc:mysql://121.43.115.207:3306/db_temi?tinyInt1isBit=false&useUnicode=true&characterEncoding=UTF-8
+    #url: jdbc:mysql://127.0.0.1:3306/db_temi?tinyInt1isBit=false&useUnicode=true&characterEncoding=UTF-8
+    #url: jdbc:mysql://47.96.169.127:3306/db_temi?tinyInt1isBit=false&useUnicode=true&characterEncoding=UTF-8
+    #url: jdbc:mysql://192.168.70.115:3306/db_temi?tinyInt1isBit=false&useUnicode=true&characterEncoding=UTF-8
+
+#    url: jdbc:mysql://127.0.0.1:3306/mianchongchina_sleep?tinyInt1isBit=false&useUnicode=true&characterEncoding=UTF-8
+#    username: mianchongchina_sleep_root
+#    password: 123456 #127.0.0.1
+
+    #url: jdbc:mysql://127.0.0.1:3306/mc_sleep?tinyInt1isBit=false&useUnicode=true&characterEncoding=UTF-8
+    #username: mc_sleep_root
+    #password: 123456 #127.0.0.1
+
+
+    #username: mianchong
+    #password: 123456 #127.0.0.1
+
+    druid:
+      initialSize: ${datasource_druid_initialSize:5}
+      minIdle: ${datasource_druid_minIdle:5}
+      maxActive: ${datasource_druid_maxActive:50}
+      # 配置获取连接等待超时的时间
+      maxWait: 60000
+      # 配置间隔多久才进行一次检测，检测需要关闭的空闲连接，单位是毫秒
+      timeBetweenEvictionRunsMillis: 60000
+      # 配置一个连接在池中最小生存的时间，单位是毫秒
+      minEvictableIdleTimeMillis: 300000
+      validationQuery: SELECT 1 FROM dual
+      testWhileIdle: true
+      testOnBorrow: true
+      testOnReturn: false
+
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    password:
+    #database: 0
+    pool:
+      max-idle: 100
+      max-active: 100
+      min-idle: 1
+      min-active: 100
+      max-await: -1
+
+  web:
+    resources:
+      add-mappings: false
+
+#logging:
+#  config: classpath:logback-spring.xml
+#  level:
+#    mybatis: debug
+#  file:
+#    name: ${spring.application.name}
+#    path: ./log/
+
+overtimeConf:
+  readerIdleTime: 6
+  writerIdleTime: 6
+  long allIdleTime: 6
+
+sleep:
+  channel:
+    offline: mc_device_cmd
+    device: mc_device_offline
+
+mianchong:
+  tcpserver:
+    #port: 16611 #mianchongchina
+    #port: 8667 #mianchuangHk
+    port: 8666 #mianchongHK
+  redisListener:
+    listenTopic: channelOne
+    offlineTopic: mc_device_offline
+    deviceCmd: mc_device_cmd
+    channelEnv: channelEnv
+    redisEnv: _getRealTimeEnv
+    redisHRB: _getRealTimeHRB
+    deviceType14ToApp: deviceType14ToApp
+    channelDeviceCtrl: channelDeviceCtrl
+    mcdevicestate: _mc_device_state
